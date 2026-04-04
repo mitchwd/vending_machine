@@ -7,7 +7,8 @@ export function getBalance(): number {
 }
 
 export function addMoney(amount: number) {
-  return (balance += amount);
+  balance = Math.round((balance += amount) * 100) / 100;
+  return balance;
 }
 
 export function canAfford(price: number): boolean {
