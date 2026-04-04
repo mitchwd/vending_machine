@@ -2,7 +2,7 @@ import { addToCart, clearCart, getCart, getCartTotal } from './cart';
 import { decrementStock, getProduct, getStockLevel } from './inventory';
 import { canAfford, getBalance, processTransaction, refund, resetBalance } from './paymentProcessor';
 
-type Result = { success: boolean; message: string };
+export type Result = { success: boolean; message: string };
 
 export function addItemToCart(id: number): Result {
   let product = getProduct(id);

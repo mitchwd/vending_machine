@@ -1,3 +1,5 @@
+import type { Result } from './vendingMachine';
+
 let balance = 0;
 
 export function addMoney(amount: number) {
@@ -12,7 +14,7 @@ export function canAfford(price: number) {
   return balance >= price;
 }
 
-export function processTransaction(price: number) {
+export function processTransaction(price: number): Result {
   if (!canAfford(price)) {
     return { success: false, message: 'Insufficient funds' };
   }

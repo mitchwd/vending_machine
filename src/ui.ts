@@ -1,5 +1,6 @@
 import { getCart, getCartTotal } from './cart';
 import { products, type Product } from './inventory';
+import { showNotification } from './notification';
 import { addMoney, getBalance } from './paymentProcessor';
 import { addItemToCart, completePurchase, refundMoney, resetMachine } from './vendingMachine';
 
@@ -106,7 +107,7 @@ function attachEventListeners(): void {
       let id = parseInt((event.currentTarget as HTMLElement).dataset.id!);
       let res = addItemToCart(id);
       renderMachine();
-      notify(res.message, res.success);
+      showNotification(res.message, res.success);
     });
   });
 
@@ -124,29 +125,17 @@ function attachEventListeners(): void {
   purchaseButton.addEventListener('click', () => {
     let outcome = completePurchase();
     renderMachine();
-    notify(outcome.message, outcome.success);
+    showNotification(outcome.message, outcome.success);
   });
 
   refundButton.addEventListener('click', () => {
     let amount = refundMoney();
     renderMachine();
-    notify(`Refunded: $${amount.toFixed(2)}`, true);
+    showNotification(`Refunded: $${amount.toFixed(2)}`, true);
   });
 
   clearButton.addEventListener('click', () => {
     resetMachine();
     renderMachine();
   });
-}
-
-function notify(msg: string, ok = false): void {
-  let div = document.getElementById('message')!;
-  div.textContent = msg;
-  div.style.display = 'block';
-  div.className = ok
-    ? 'mt-4 p-3 rounded text-center font-semibold bg-green-100 text-green-800'
-    : 'mt-4 p-3 rounded text-center font-semibold bg-red-100 text-red-800';
-  setTimeout(() => {
-    div.style.display = 'none';
-  }, 3000);
 }
