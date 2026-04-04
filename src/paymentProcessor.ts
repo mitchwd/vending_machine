@@ -2,12 +2,12 @@ import type { Result } from './vendingMachine';
 
 let balance = 0;
 
-export function addMoney(amount: number) {
-  return (balance += amount);
-}
-
 export function getBalance(): number {
   return balance;
+}
+
+export function addMoney(amount: number) {
+  return (balance += amount);
 }
 
 export function canAfford(price: number): boolean {
