@@ -16,7 +16,7 @@ export function addItemToCart(id: number) {
 
 export function completePurchase() {
   let cart = getCart();
-  if (cart.length == 0) {
+  if (cart.length === 0) {
     return { success: false, message: 'Cart is empty' };
   }
   let total = getCartTotal();
@@ -27,7 +27,7 @@ export function completePurchase() {
   let purchase = processTransaction(total);
   if (purchase.success) {
     for (let i of cart) {
-      decrementStock(i.id);
+      decrementStock(i.id, i.quantity);
     }
     clearCart();
     return { success: true, message: '✓ Thank you for your purchase!' };

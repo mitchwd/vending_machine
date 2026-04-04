@@ -63,10 +63,10 @@ export function isInStock(id: number): boolean {
   return (getProduct(id)?.stock ?? 0) > 0;
 }
 
-export function decrementStock(id: number) {
+export function decrementStock(id: number, count: number) {
   const product = getProduct(id);
   if (product) {
-    product.stock--;
+    product.stock -= count;
   }
 }
 
