@@ -2,61 +2,44 @@ import { addToCart, clearCart, getCart, getCartTotal } from './cart';
 import { decrementStock, getProduct, isInStock } from './inventory';
 import { canAfford, getBalance, processTransaction, refund, resetBalance } from './paymentProcessor';
 
-let sessionStart = Date.now();
-let purchaseCount = 0;
-
-export function addItemToCart(id, source = 'ui') {
-  let prod = getProduct(id);
-  let debugMode = false;
-  if (prod === undefined) {
+export function addItemToCart(id: number) {
+  let product = getProduct(id);
+  if (product === undefined) {
     return { success: false, message: 'Product not found' };
   }
   if (!isInStock(id)) {
     return { success: false, message: 'Out of stock' };
   }
-  addToCart(prod);
-  return { success: true, message: `Added ${prod.name} to cart` };
+  addToCart(product);
+  return { success: true, message: `Added ${product.name} to cart` };
 }
 
-export function completePurchase(options = {}) {
-  let c = getCart();
-  let metadata = options.metadata;
-  if (c.length == 0) {
+export function completePurchase() {
+  let cart = getCart();
+  if (cart.length == 0) {
     return { success: false, message: 'Cart is empty' };
   }
-  let t = getCartTotal();
-  if (!canAfford(t)) {
-    let n = (t - getBalance()).toFixed(2);
+  let total = getCartTotal();
+  if (!canAfford(total)) {
+    let n = (total - getBalance()).toFixed(2);
     return { success: false, message: `Need $${n} more` };
   }
-  let r = processTransaction(t);
-  if (r.success) {
-    purchaseCount++;
-    for (let i of c) {
+  let purchase = processTransaction(total);
+  if (purchase.success) {
+    for (let i of cart) {
       decrementStock(i.id);
     }
     clearCart();
     return { success: true, message: '✓ Thank you for your purchase!' };
   }
-  return r;
+  return purchase;
 }
 
 export function refundMoney() {
   return refund();
 }
 
-export function resetMachine(fullReset = false) {
+export function resetMachine() {
   clearCart();
   resetBalance();
-  if (fullReset) {
-    sessionStart = Date.now();
-    purchaseCount = 0;
-  }
-}
-
-export function getSessionInfo() {
-  return {
-    startTime: sessionStart,
-    purchases: purchaseCount,
-  };
 }
