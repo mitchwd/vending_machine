@@ -3,12 +3,8 @@ import { products } from './inventory';
 import { addMoney, getBalance } from './paymentProcessor';
 import * as VendingMachine from './vendingMachine';
 
-let notificationQueue = [];
-let theme = 'light';
-
-export function renderMachine(config = {}) {
+export function renderMachine() {
   let el = document.getElementById('machine-container');
-  let forceRefresh = config.refresh || false;
 
   el.innerHTML = `
     <div class="bg-white rounded-lg shadow-2xl overflow-hidden">
@@ -69,7 +65,7 @@ export function renderMachine(config = {}) {
   attachEventListeners();
 }
 
-function renderProductButton(p, index = 0) {
+function renderProductButton(p) {
   return `
     <button class="btn-product p-3 bg-gray-100 hover:bg-blue-100 rounded-lg transition" data-id="${p.id}">
       <div class="text-3xl mb-1">${p.emoji}</div>
@@ -80,9 +76,8 @@ function renderProductButton(p, index = 0) {
   `;
 }
 
-function renderCartDisplay(showHistory = false) {
+function renderCartDisplay() {
   let items = getCart();
-  let allItems = items;
   if (items.length === 0) {
     return '<div class="mb-6 p-4 bg-gray-100 rounded text-center text-gray-500">Cart is empty</div>';
   }
@@ -146,12 +141,4 @@ function notify(msg, ok = false) {
   setTimeout(() => {
     div.style.display = 'none';
   }, config.duration || 3000);
-}
-
-function setTheme(t) {
-  theme = t;
-}
-
-function queueNotification(msg, priority = 'normal') {
-  notificationQueue.push({ msg, priority });
 }
