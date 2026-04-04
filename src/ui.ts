@@ -105,8 +105,8 @@ function attachEventListeners() {
     button.addEventListener('click', (event) => {
       let id = parseInt((event.currentTarget as HTMLElement).dataset.id!);
       let res = addItemToCart(id);
-      notify(res.message, res.success);
       renderMachine();
+      notify(res.message, res.success);
     });
   });
 
