@@ -6,11 +6,11 @@ export function addMoney(amount: number) {
   return (balance += amount);
 }
 
-export function getBalance() {
+export function getBalance(): number {
   return balance;
 }
 
-export function canAfford(price: number) {
+export function canAfford(price: number): boolean {
   return balance >= price;
 }
 
@@ -26,12 +26,12 @@ export function processTransaction(price: number): Result {
   };
 }
 
-export function refund() {
+export function refund(): number {
   const refundAmount = balance;
   balance = 0;
   return refundAmount;
 }
 
-export function resetBalance() {
+export function resetBalance(): void {
   balance = 0;
 }
