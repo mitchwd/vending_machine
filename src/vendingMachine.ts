@@ -1,6 +1,6 @@
 import { addToCart, clearCart, getCart, getCartTotal } from './cart';
 import { decrementStock, getProduct, isInStock } from './inventory';
-import { canAfford, getBalance, processTransaction, resetBalance } from './paymentProcessor';
+import { canAfford, getBalance, processTransaction, refund, resetBalance } from './paymentProcessor';
 
 export function addItemToCart(id: number) {
   let product = getProduct(id);
@@ -33,6 +33,10 @@ export function completePurchase() {
     return { success: true, message: '✓ Thank you for your purchase!' };
   }
   return purchase;
+}
+
+export function refundMoney() {
+  return refund();
 }
 
 export function resetMachine() {
