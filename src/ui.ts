@@ -123,14 +123,14 @@ function attachEventListeners() {
 
   purchaseButton.addEventListener('click', () => {
     let outcome = completePurchase();
-    notify(outcome.message, outcome.success);
     renderMachine();
+    notify(outcome.message, outcome.success);
   });
 
   refundButton.addEventListener('click', () => {
     let amount = refundMoney();
-    notify(`Refunded: $${amount.toFixed(2)}`, true);
     renderMachine();
+    notify(`Refunded: $${amount.toFixed(2)}`, true);
   });
 
   clearButton.addEventListener('click', () => {
