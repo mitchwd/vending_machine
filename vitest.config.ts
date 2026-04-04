@@ -6,7 +6,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8', // or 'istanbul'
       include: ['src/**/*.{ts,tsx}'],
-      // exclude: ['src/main.ts'],
+      exclude: ['src/main.ts'],
     },
   },
 });
