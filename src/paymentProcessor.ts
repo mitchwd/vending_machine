@@ -1,7 +1,4 @@
-type Transaction = { amount: number; timestamp: number };
-
 let balance = 0;
-let transactionLog: Transaction[] = [];
 
 export function addMoney(amount: number) {
   return (balance += amount);
@@ -20,7 +17,6 @@ export function processTransaction(price: number) {
     return { success: false, message: 'Insufficient funds' };
   }
   balance = balance - price;
-  transactionLog.push({ amount: price, timestamp: Date.now() });
 
   return {
     success: true,
