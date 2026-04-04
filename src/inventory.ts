@@ -59,8 +59,11 @@ export function findProductByName(name: string) {
   return products.find((product) => product.name.toLowerCase() === name.toLowerCase());
 }
 
-export function isInStock(id: number): boolean {
-  return (getProduct(id)?.stock ?? 0) > 0;
+export function isInStock(id: number, count: number) {
+  const product = getProduct(id);
+  if (product) {
+    return product.stock >= count;
+  }
 }
 
 export function decrementStock(id: number, count: number) {

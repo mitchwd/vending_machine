@@ -1,5 +1,5 @@
 import { addToCart, clearCart, getCart, getCartTotal } from './cart';
-import { decrementStock, getProduct, isInStock } from './inventory';
+import { decrementStock, getProduct, getStockLevel } from './inventory';
 import { canAfford, getBalance, processTransaction, refund, resetBalance } from './paymentProcessor';
 
 export function addItemToCart(id: number) {
@@ -7,7 +7,13 @@ export function addItemToCart(id: number) {
   if (product === undefined) {
     return { success: false, message: 'Product not found' };
   }
-  if (!isInStock(id)) {
+
+  let cart = getCart();
+  let cartItem = cart.find((item) => item.id === id);
+  let cartQuantity = cartItem?.quantity ?? 0;
+  let availableStock = getStockLevel(id);
+
+  if (cartQuantity >= availableStock) {
     return { success: false, message: 'Out of stock' };
   }
   addToCart(product);
