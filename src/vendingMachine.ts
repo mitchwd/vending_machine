@@ -2,7 +2,9 @@ import { addToCart, clearCart, getCart, getCartTotal } from './cart';
 import { decrementStock, getProduct, getStockLevel } from './inventory';
 import { canAfford, getBalance, processTransaction, refund, resetBalance } from './paymentProcessor';
 
-export function addItemToCart(id: number) {
+type Result = { success: boolean; message: string };
+
+export function addItemToCart(id: number): Result {
   let product = getProduct(id);
   if (product === undefined) {
     return { success: false, message: 'Product not found' };
@@ -20,7 +22,7 @@ export function addItemToCart(id: number) {
   return { success: true, message: `Added ${product.name} to cart` };
 }
 
-export function completePurchase() {
+export function completePurchase(): Result {
   let cart = getCart();
   if (cart.length === 0) {
     return { success: false, message: 'Cart is empty' };
@@ -41,11 +43,11 @@ export function completePurchase() {
   return purchase;
 }
 
-export function refundMoney() {
+export function refundMoney(): number {
   return refund();
 }
 
-export function resetMachine() {
+export function resetMachine(): void {
   clearCart();
   resetBalance();
 }

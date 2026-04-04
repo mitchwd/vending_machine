@@ -48,17 +48,6 @@ export function getProduct(id: number) {
   return products.find((product) => product.id === id);
 }
 
-export function getAllProducts(includeOutOfStock = true) {
-  if (includeOutOfStock) {
-    return products;
-  }
-  return products.filter((product) => product.stock > 0);
-}
-
-export function findProductByName(name: string) {
-  return products.find((product) => product.name.toLowerCase() === name.toLowerCase());
-}
-
 export function isInStock(id: number, count: number) {
   const product = getProduct(id);
   if (product) {

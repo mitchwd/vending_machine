@@ -9,4 +9,4 @@
 [ ] Never Type - For impossible states. Your empty string in releaseVersion or unused variables could be cleaned up.
 [ ] Type Guards - Check if (product !== undefined) in TS - the type guard makes TS smart about narrowing types afterward.
 [ ] Extract Common Patterns - Your response objects ({ success, message }) appear everywhere. Extract to a single type and reuse it.
-[ ] Use Your IDE - Once in TS, hover over variables to see inferred types, use "Go to Definition" to navigate, and run the refactor tools. These become your best friends.
+[x] Use Your IDE - Once in TS, hover over variables to see inferred types, use "Go to Definition" to navigate, and run the refactor tools. These become your best friends.

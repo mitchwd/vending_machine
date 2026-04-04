@@ -3,7 +3,7 @@ import { products, type Product } from './inventory';
 import { addMoney, getBalance } from './paymentProcessor';
 import { addItemToCart, completePurchase, refundMoney, resetMachine } from './vendingMachine';
 
-export function renderMachine() {
+export function renderMachine(): void {
   let el = document.getElementById('machine-container')!;
 
   el.innerHTML = `
@@ -65,7 +65,7 @@ export function renderMachine() {
   attachEventListeners();
 }
 
-function renderProductButton(product: Product) {
+function renderProductButton(product: Product): string {
   return `
     <button class="btn-product p-3 bg-gray-100 hover:bg-blue-100 rounded-lg transition" data-id="${product.id}">
       <div class="text-3xl mb-1">${product.emoji}</div>
@@ -76,7 +76,7 @@ function renderProductButton(product: Product) {
   `;
 }
 
-function renderCartDisplay() {
+function renderCartDisplay(): string {
   let items = getCart();
   if (items.length === 0) {
     return '<div class="mb-6 p-4 bg-gray-100 rounded text-center text-gray-500">Cart is empty</div>';
@@ -100,7 +100,7 @@ function renderCartDisplay() {
   `;
 }
 
-function attachEventListeners() {
+function attachEventListeners(): void {
   document.querySelectorAll('.btn-product').forEach((button) => {
     button.addEventListener('click', (event) => {
       let id = parseInt((event.currentTarget as HTMLElement).dataset.id!);
@@ -139,7 +139,7 @@ function attachEventListeners() {
   });
 }
 
-function notify(msg: string, ok = false) {
+function notify(msg: string, ok = false): void {
   let div = document.getElementById('message')!;
   div.textContent = msg;
   div.style.display = 'block';
