@@ -1,7 +1,7 @@
-import { getCart, getCartTotal } from './cart.js';
-import { products } from './inventory.ts';
-import { addMoney, getBalance } from './paymentProcessor.ts';
-import * as VendingMachine from './vendingMachine.js';
+import { getCart, getCartTotal } from './cart';
+import { products } from './inventory';
+import { addMoney, getBalance } from './paymentProcessor';
+import * as VendingMachine from './vendingMachine';
 
 let notificationQueue = [];
 let theme = 'light';
