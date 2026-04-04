@@ -1,7 +1,7 @@
 import { getCart, getCartTotal } from './cart';
 import { products, type Product } from './inventory';
-import { addMoney, getBalance } from './paymentProcessor';
-import { addItemToCart, completePurchase, refundMoney, resetMachine } from './vendingMachine';
+import { addMoney, getBalance, refund } from './paymentProcessor';
+import { addItemToCart, completePurchase, resetMachine } from './vendingMachine';
 
 export function renderMachine() {
   let el = document.getElementById('machine-container')!;
@@ -128,7 +128,7 @@ function attachEventListeners() {
   });
 
   refundButton.addEventListener('click', () => {
-    let amount = refundMoney();
+    let amount = refund();
     notify(`Refunded: $${amount.toFixed(2)}`, true);
     renderMachine();
   });

@@ -20,11 +20,6 @@ export function addToCart(product: Product) {
   }
 }
 
-/** @deprecated This is unused, but should probably be implemented. */
-export function removeFromCart(id: number) {
-  cart.filter((product) => product.id !== id);
-}
-
 export function getCart() {
   return cart;
 }
