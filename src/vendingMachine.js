@@ -1,6 +1,6 @@
 import { addToCart, clearCart, getCart, getCartTotal } from './cart.js';
-import { decrementStock, getProduct, isInStock } from './inventory.js';
-import { canAfford, getBalance, processTransaction, refund, resetBalance } from './paymentProcessor.js';
+import { decrementStock, getProduct, isInStock } from './inventory.ts';
+import { canAfford, getBalance, processTransaction, refund, resetBalance } from './paymentProcessor.ts';
 
 let sessionStart = Date.now();
 let purchaseCount = 0;

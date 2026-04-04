@@ -1,6 +1,6 @@
 import { getCart, getCartTotal } from './cart.js';
-import { products } from './inventory.js';
-import { addMoney, getBalance } from './paymentProcessor.js';
+import { products } from './inventory.ts';
+import { addMoney, getBalance } from './paymentProcessor.ts';
 import * as VendingMachine from './vendingMachine.js';
 
 let notificationQueue = [];
