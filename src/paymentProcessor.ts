@@ -18,7 +18,7 @@ export function processTransaction(price: number): Result {
   if (!canAfford(price)) {
     return { success: false, message: 'Insufficient funds' };
   }
-  balance = balance - price;
+  balance = Math.round((balance - price) * 100) / 100;
 
   return {
     success: true,
