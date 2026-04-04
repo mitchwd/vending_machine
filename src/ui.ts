@@ -1,10 +1,10 @@
 import { getCart, getCartTotal } from './cart';
-import { products } from './inventory';
+import { products, type Product } from './inventory';
 import { addMoney, getBalance } from './paymentProcessor';
-import * as VendingMachine from './vendingMachine';
+import { addItemToCart, completePurchase, refundMoney, resetMachine } from './vendingMachine';
 
 export function renderMachine() {
-  let el = document.getElementById('machine-container');
+  let el = document.getElementById('machine-container')!;
 
   el.innerHTML = `
     <div class="bg-white rounded-lg shadow-2xl overflow-hidden">
@@ -65,13 +65,13 @@ export function renderMachine() {
   attachEventListeners();
 }
 
-function renderProductButton(p) {
+function renderProductButton(product: Product) {
   return `
-    <button class="btn-product p-3 bg-gray-100 hover:bg-blue-100 rounded-lg transition" data-id="${p.id}">
-      <div class="text-3xl mb-1">${p.emoji}</div>
-      <div class="text-xs font-semibold">${p.name}</div>
-      <div class="text-xs text-gray-600">$${p.price.toFixed(2)}</div>
-      <div class="text-xs text-gray-500">Stock: ${p.stock}</div>
+    <button class="btn-product p-3 bg-gray-100 hover:bg-blue-100 rounded-lg transition" data-id="${product.id}">
+      <div class="text-3xl mb-1">${product.emoji}</div>
+      <div class="text-xs font-semibold">${product.name}</div>
+      <div class="text-xs text-gray-600">$${product.price.toFixed(2)}</div>
+      <div class="text-xs text-gray-500">Stock: ${product.stock}</div>
     </button>
   `;
 }
@@ -101,38 +101,46 @@ function renderCartDisplay() {
 }
 
 function attachEventListeners() {
-  document.querySelectorAll('.btn-product').forEach((b, idx) => {
-    b.addEventListener('click', (e) => {
-      let id = parseInt(e.currentTarget.dataset.id);
-      let res = VendingMachine.addItemToCart(id, 'button');
+  document.querySelectorAll('.btn-product').forEach((button) => {
+    button.addEventListener('click', (event) => {
+      let id = parseInt((event.currentTarget as HTMLElement).dataset.id!);
+      let res = addItemToCart(id);
       notify(res.message, res.success);
       renderMachine();
     });
   });
-  document.querySelectorAll('.btn-money').forEach((b) => {
-    b.addEventListener('click', (e) => {
-      addMoney(parseFloat(e.currentTarget.dataset.amount));
+
+  document.querySelectorAll('.btn-money').forEach((button) => {
+    button.addEventListener('click', (event) => {
+      addMoney(parseFloat((event.currentTarget as HTMLElement).dataset.amount!));
       renderMachine();
     });
   });
-  document.getElementById('purchase-btn').addEventListener('click', () => {
-    let outcome = VendingMachine.completePurchase();
+
+  let purchaseButton = document.getElementById('purchase-btn')!;
+  let refundButton = document.getElementById('refund-btn')!;
+  let clearButton = document.getElementById('clear-btn')!;
+
+  purchaseButton.addEventListener('click', () => {
+    let outcome = completePurchase();
     notify(outcome.message, outcome.success);
     renderMachine();
   });
-  document.getElementById('refund-btn').addEventListener('click', () => {
-    let amt = VendingMachine.refundMoney();
-    notify(`Refunded: $${amt.toFixed(2)}`, true);
+
+  refundButton.addEventListener('click', () => {
+    let amount = refundMoney();
+    notify(`Refunded: $${amount.toFixed(2)}`, true);
     renderMachine();
   });
-  document.getElementById('clear-btn').addEventListener('click', () => {
-    VendingMachine.resetMachine();
+
+  clearButton.addEventListener('click', () => {
+    resetMachine();
     renderMachine();
   });
 }
 
-function notify(msg, ok = false) {
-  let div = document.getElementById('message');
+function notify(msg: string, ok = false) {
+  let div = document.getElementById('message')!;
   div.textContent = msg;
   div.style.display = 'block';
   div.className = ok
@@ -140,5 +148,5 @@ function notify(msg, ok = false) {
     : 'mt-4 p-3 rounded text-center font-semibold bg-red-100 text-red-800';
   setTimeout(() => {
     div.style.display = 'none';
-  }, config.duration || 3000);
+  }, 3000);
 }
