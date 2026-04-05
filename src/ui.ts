@@ -13,11 +13,11 @@ export function renderMachine(): void {
       <div class="bg-gradient-to-r from-blue-600 to-purple-600 p-6 text-white">
         <h1 class="text-3xl font-bold mb-4">🤖 Vending Machine</h1>
         <div class="grid grid-cols-2 gap-4 mb-4">
-          <div class="bg-white/20 p-4 rounded-lg backdrop-blur">
+          <div data-testid="balance-display" class="bg-white/20 p-4 rounded-lg backdrop-blur">
             <p class="text-sm opacity-80">Balance</p>
             <p class="text-2xl font-bold">$${getBalance().toFixed(2)}</p>
           </div>
-          <div class="bg-white/20 p-4 rounded-lg backdrop-blur">
+          <div data-testid="total-display" class="bg-white/20 p-4 rounded-lg backdrop-blur">
             <p class="text-sm opacity-80">Total</p>
             <p class="text-2xl font-bold">$${getCartTotal().toFixed(2)}</p>
           </div>
@@ -83,7 +83,7 @@ function renderCartDisplay(): string {
     return '<div class="mb-6 p-4 bg-gray-100 rounded text-center text-gray-500">Cart is empty</div>';
   }
   return `
-    <div class="mb-6 border-t pt-4">
+    <div class="mb-6 border-t pt-4" data-testid="cart-display">
       <h3 class="font-bold mb-2">Cart (${items.length} items)</h3>
       <div class="bg-gray-50 rounded p-3 space-y-2">
         ${items

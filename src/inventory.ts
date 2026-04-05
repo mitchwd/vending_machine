@@ -52,6 +52,8 @@ export function isInStock(id: number, count: number) {
   const product = getProduct(id);
   if (product) {
     return product.stock >= count;
+  } else {
+    throw new Error('Product not found');
   }
 }
 
@@ -59,6 +61,8 @@ export function decrementStock(id: number, count: number) {
   const product = getProduct(id);
   if (product) {
     product.stock -= count;
+  } else {
+    throw new Error('Product not found');
   }
 }
 

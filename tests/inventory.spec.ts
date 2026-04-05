@@ -39,3 +39,11 @@ it('decrements stock correctly', () => {
   decrementStock(productId, 2);
   expect(getStockLevel(productId)).toEqual(initialStock - 2);
 });
+
+it('throws an error when checking stock for an invalid product', () => {
+  expect(() => isInStock(-1, 1)).toThrow('Product not found');
+});
+
+it('throws an error when decrementing stock for an invalid product', () => {
+  expect(() => decrementStock(-1, 1)).toThrow('Product not found');
+});
